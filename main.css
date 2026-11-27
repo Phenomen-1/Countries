@@ -1,0 +1,389 @@
+:root {
+  --bg-color: #fafafa;
+  --elements-bg: #ffffff;
+  --text-color: #111517;
+  --input-color: #858585;
+  --shadow: 0 2px 9px rgba(0, 0, 0, 0.05);
+  --hover-bg: #f0f0f0;
+  --placeholder-bg: #e5e7eb;
+}
+
+body.dark-mode {
+  --bg-color: #202c37;
+  --elements-bg: #2b3945;
+  --text-color: #ffffff;
+  --input-color: #ffffff;
+  --shadow: 0 2px 9px rgba(0, 0, 0, 0.2);
+  --hover-bg: #364756;
+  --placeholder-bg: #374754;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.header {
+  background-color: var(--elements-bg);
+  box-shadow: var(--shadow);
+  padding: 24px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* Controls */
+.main {
+  padding: 48px 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  background-color: var(--elements-bg);
+  box-shadow: var(--shadow);
+  border-radius: 5px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 480px;
+  height: 56px;
+}
+
+.search-icon {
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+}
+
+.search-box input::placeholder {
+  color: var(--input-color);
+  opacity: 0.8;
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+  width: 200px;
+}
+
+.dropdown-btn {
+  width: 100%;
+  height: 56px;
+  background-color: var(--elements-bg);
+  color: var(--text-color);
+  border: none;
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  padding: 0 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 62px;
+  left: 0;
+  width: 100%;
+  background-color: var(--elements-bg);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  padding: 12px 0;
+  display: none;
+  z-index: 50;
+}
+
+.dropdown.open .dropdown-menu {
+  display: block;
+}
+
+.dropdown-item {
+  padding: 8px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: var(--hover-bg);
+}
+
+/* Countries Grid */
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 60px;
+}
+
+.country-card {
+  background-color: var(--elements-bg);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.country-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Rasm joyi (o'zingiz img qo'yganingizda ham shu o'lcham ishlaydi) */
+.card-flag-box {
+  width: 100%;
+  height: 160px;
+  background-color: var(--placeholder-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card-flag {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  padding: 24px 24px 36px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.card-info {
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.card-info span {
+  font-weight: 600;
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 18px;
+  padding: 40px 0;
+  opacity: 0.7;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-color);
+  z-index: 200;
+  display: none;
+  overflow-y: auto;
+  padding: 40px 24px;
+}
+
+.modal-overlay.active {
+  display: block;
+}
+
+.modal-box {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.back-btn {
+  background-color: var(--elements-bg);
+  color: var(--text-color);
+  border: none;
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  padding: 10px 32px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 48px;
+}
+
+.modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.modal-flag-box {
+  width: 100%;
+  height: 360px;
+  background-color: var(--placeholder-bg);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.modal-flag {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.modal-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.borders-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.border-tag {
+  background-color: var(--elements-bg);
+  box-shadow: var(--shadow);
+  padding: 4px 16px;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .countries-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .modal-body {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 450px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .theme-toggle {
+    font-size: 13px;
+  }
+
+  .main {
+    padding: 24px 0;
+  }
+
+  .controls {
+    margin-bottom: 32px;
+    gap: 32px;
+  }
+
+  .search-box {
+    height: 48px;
+    padding: 0 16px;
+  }
+
+  .dropdown {
+    width: 200px;
+  }
+
+  .dropdown-btn {
+    height: 48px;
+  }
+
+  .countries-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .modal-flag-box {
+    height: 220px;
+  }
+
+  .modal-columns {
+    grid-template-columns: 1fr;
+  }
+}
